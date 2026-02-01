@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রো স্টাডি ইউনিভার্স ২০২৬ - আল্টিমেট</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+        
+        body { 
+            font-family: 'Hind Siliguri', sans-serif; 
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
+        }
+
+        .glass-panel { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(20px); border-radius: 2.5rem; border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: slideIn 0.5s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Animation Overlay --- */
+        #animationOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 10000; display: none; }
+        
+        /* Heart Animation */
+        .heart { position: absolute; background: #ff4d4d; width: 15px; height: 15px; transform: rotate(45deg); animation: heartFly 2.5s ease-out forwards; }
+        .heart::before, .heart::after { content: ''; position: absolute; width: 15px; height: 15px; background: #ff4d4d; border-radius: 50%; }
+        .heart::before { left: -8px; } .heart::after { top: -8px; }
+        @keyframes heartFly {
+            0% { transform: scale(0) rotate(45deg); opacity: 1; top: 100%; }
+            100% { transform: scale(2) rotate(45deg); opacity: 0; top: -10%; left: calc(var(--x) + 50%); }
+        }
+
+        /* Slap Animation */
+        .slap-hand { width: 160px; height: 210px; background: #ffdbac; border-radius: 25px 25px 60px 60px; position: relative; border: 5px solid #d2b48c; animation: slapHit 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .slap-hand::before { content: ''; position: absolute; top: -45px; left: 5px; width: 32px; height: 110px; background: #ffdbac; border-radius: 20px; border: 4px solid #d2b48c; box-shadow: 38px 0 0 #ffdbac, 76px 0 0 #ffdbac, 114px 0 0 #ffdbac; }
+        @keyframes slapHit { 0% { transform: scale(0) rotate(-30deg); opacity: 0; } 50% { transform: scale(1.4) rotate(0deg); opacity: 1; } 100% { transform: scale(1); } }
+        .shake { animation: screenShake 0.4s; }
+        @keyframes screenShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-15px); } 60% { transform: translateX(15px); } }
+
+        /* UI Elements */
+        .routine-card { background: #ffffff; border-radius: 1.8rem; padding: 1.5rem; border-left: 10px solid #2563eb; transition: 0.3s; }
+        .info-box { background: #f8fafc; padding: 0.5rem 1rem; border-radius: 1rem; font-weight: 800; color: #1e293b; border: 1px solid #e2e8f0; }
+        .active-btn { background: #2563eb !important; color: white !important; transform: scale(1.05); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+<div id="animationOverlay"></div>
+
+<div class="flex flex-col lg:flex-row gap-8 max-w-[1800px] mx-auto">
+    <div class="glass-panel w-full lg:w-80 p-8 h-fit lg:sticky lg:top-8">
+        <div class="text-center mb-10">
+            <div class="w-20 h-20 bg-blue-600 rounded-3xl mx-auto flex items-center justify-center shadow-xl mb-4">
+                <i class="fas fa-graduation-cap text-4xl text-white"></i>
+            </div>
+            <h1 class="text-2xl font-black text-slate-800">আমার ইউনিভার্সিটি</h1>
+        </div>
+        <nav class="space-y-4">
+            <button onclick="showTab('dashboard', this)" class="w-full text-left py-4 px-6 rounded-2xl font-bold active-btn flex items-center transition-all"><i class="fas fa-chart-line mr-3"></i> ড্যাশবোর্ড</button>
+            <button onclick="showTab('academic', this)" class="w-full text-left py-4 px-6 rounded-2xl font-bold bg-white flex items-center hover:bg-slate-50 transition-all"><i class="fas fa-book-open mr-3"></i> একাডেমিক</button>
+            <button onclick="showTab('admission', this)" class="w-full text-left py-4 px-6 rounded-2xl font-bold bg-white flex items-center hover:bg-slate-50 transition-all"><i class="fas fa-university mr-3"></i> এডমিশন</button>
+            <button onclick="showTab('routine', this)" class="w-full text-left py-4 px-6 rounded-2xl font-bold bg-white flex items-center hover:bg-slate-50 transition-all"><i class="fas fa-calendar-check mr-3"></i> রুটিন ও এক্সাম</button>
+        </nav>
+    </div>
+
+    <div class="flex-1 space-y-8">
+        <div id="dashboard" class="tab-content active space-y-8">
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                <div class="glass-panel p-10 flex flex-col items-center justify-center">
+                    <h3 class="font-black text-slate-500 mb-6 uppercase tracking-widest">আজকের প্রগ্রেস</h3>
+                    <div class="relative w-52 h-52">
+                        <canvas id="progressChart"></canvas>
+                        <div class="absolute inset-0 flex items-center justify-center font-black text-4xl text-blue-600" id="chartLabel">0%</div>
+                    </div>
+                </div>
+                <div class="glass-panel p-8 xl:col-span-2">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 id="monthTitle" class="text-3xl font-black text-slate-800"></h3>
+                        <div id="dateTag" class="bg-blue-600 text-white px-8 py-3 rounded-2xl font-bold shadow-lg shadow-blue-200"></div>
+                    </div>
+                    <div id="calendarGrid" class="grid grid-cols-7 gap-4 text-center font-black text-slate-400"></div>
+                </div>
+            </div>
+
+            <div class="glass-panel p-10">
+                <h3 class="text-xl font-black mb-6 border-l-8 border-blue-600 pl-4 text-slate-800">সিলেবাসে নতুন কিছু যোগ করুন</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <select id="inType" class="p-4 rounded-2xl bg-slate-50 font-bold border-none ring-2 ring-slate-100"><option value="academic">একাডেমিক</option><option value="admission">এডমিশন</option></select>
+                    <input type="text" id="inBook" placeholder="বইয়ের নাম" class="p-4 rounded-2xl bg-slate-50 font-bold border-none ring-2 ring-slate-100">
+                    <input type="text" id="inChap" placeholder="অধ্যায়" class="p-4 rounded-2xl bg-slate-50 font-bold border-none ring-2 ring-slate-100">
+                    <button onclick="addNew()" class="bg-blue-600 text-white font-black rounded-2xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-200">সিস্টেমে সেভ</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="academic" class="tab-content space-y-8">
+            <h2 class="text-4xl font-black text-white drop-shadow-md">একাডেমিক সিলেবাস (১ম ও ২য় পত্র)</h2>
+            <div id="academicContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"></div>
+        </div>
+
+        <div id="admission" class="tab-content space-y-8">
+            <h2 class="text-4xl font-black text-white drop-shadow-md">এডমিশন মিশন</h2>
+            <div id="admissionContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"></div>
+        </div>
+
+        <div id="routine" class="tab-content space-y-8">
+            <h2 class="text-4xl font-black text-white drop-shadow-md">আপনার রুটিন</h2>
+            <div class="glass-panel overflow-hidden border-none shadow-2xl">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-900 text-white"><tr><th class="p-8">বার</th><th class="p-8">পড়া ও ক্লাস প্রগ্রেস</th><th class="p-8">পরীক্ষা</th></tr></thead>
+                    <tbody id="routineTableBody" class="divide-y divide-slate-100 font-bold"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="taskModal" class="fixed inset-0 bg-black/60 hidden z-[9999] flex items-center justify-center p-4 backdrop-blur-md">
+    <div class="glass-panel bg-white p-12 w-full max-w-lg">
+        <h2 id="modalTitle" class="text-3xl font-black mb-8 text-blue-600"></h2>
+        <div class="space-y-6">
+            <select id="mType" onchange="toggleInputs()" class="w-full p-5 bg-slate-50 rounded-2xl font-bold border-none ring-2 ring-slate-100"><option value="study">📖 পড়ার সেশন</option><option value="exam">🎯 পরীক্ষা</option></select>
+            <div id="sInput"><input type="number" id="mTotal" value="1" class="w-full p-5 bg-slate-50 rounded-2xl font-bold border-none ring-2 ring-slate-100" placeholder="মোট ক্লাস সংখ্যা"></div>
+            <div id="eInput" class="hidden space-y-4">
+                <input type="date" id="eDate" class="w-full p-5 bg-slate-50 rounded-2xl font-bold border-none ring-2 ring-slate-100">
+                <input type="time" id="eTime" class="w-full p-5 bg-slate-50 rounded-2xl font-bold border-none ring-2 ring-slate-100">
+            </div>
+            <div class="flex gap-4 pt-6">
+                <button onclick="saveTask()" class="flex-1 bg-blue-600 text-white py-5 rounded-2xl font-black shadow-lg shadow-blue-100">রুটিনে যোগ দিন</button>
+                <button onclick="closeModal()" class="flex-1 bg-slate-100 py-5 rounded-2xl font-black text-slate-500">বাদ দিন</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- ডিফল্ট সিলেবাস (১টি অধ্যায়ও বাদ নেই) ---
+    const defaultSyllabus = {
+        "পদার্থবিজ্ঞান ১ম": ["ভেক্টর", "নিউটনিয়ান বলবিদ্যা", "কাজ শক্তি ও ক্ষমতা", "মহাকর্ষ", "পদার্থের গাঠনিক ধর্ম", "পর্যাবৃত্তিক গতি", "আদর্শ গ্যাস"],
+        "পদার্থবিজ্ঞান ২য়": ["তাপগতিবিদ্যা", "স্থির তড়িৎ", "চল তড়িৎ", "ভৌত আলোকবিজ্ঞান", "আধুনিক পদার্থবিজ্ঞান", "পরমাণু মডেল", "সেমিকন্ডাক্টর"],
+        "জীববিজ্ঞান ১ম": ["কোষ ও এর গঠন", "কোষ বিভাজন", "কোষ রসায়ন", "অনুজীব", "উদ্ভিদ শরীর তত্ত্ব", "টিস্যু ও টিস্যুতন্ত্র"],
+        "জীববিজ্ঞান ২য়": ["রক্ত ও সংসংবহন", "জিন তত্ত্ব", "রুই মাছ", "ঘাসফড়িং", "হাইড্রা", "পরিওপাক", "শ্বসন", "সমন্বয় ও নিয়ন্ত্রণ"],
+        "রসায়ন ১ম": ["ল্যাবরেটরি নিরাপদ ব্যবহার", "গুণগত রসায়ন", "মৌলের পর্যাবৃত্ত ধর্ম", "রাসায়নিক পরিবর্তন"],
+        "রসায়ন ২য়": ["পরিবেশ রসায়ন", "জৈব রসায়ন", "পরিমাণগত রসায়ন", "তড়িৎ রসায়ন"],
+        "উচ্চতর গণিত ১ম": ["মেট্রিক্স ও নির্ণায়ক", "সরলরেখা", "বৃত্ত", "ত্রিকোণমিতি", "অন্তরীকরণ", "যোগজীকরণ"],
+        "উচ্চতর গণিত ২য়": ["জটিল সংখ্যা", "বহুপদী", "কনিক", "স্থিতিবিদ্যা", "গতিবিদ্যা"],
+        "বাংলা ও ইংরেজি ২য়": ["বাংলা ব্যাকরণ", "সমাস ও প্রত্যয়", "English Grammar", "Transformation", "Modifiers", "Punctuation"]
+    };
+
+    let acadData = JSON.parse(localStorage.getItem('acad_pro_v1')) || defaultSyllabus;
+    let admData = JSON.parse(localStorage.getItem('adm_pro_v1')) || { "এডমিশন স্পেশাল": ["উদ্ভিদ প্রজনন", "মানব জীবনের ধারাবাহিকতা", "প্রতিরক্ষা", "প্রাণির আচরণ", "জীব প্রযুক্তি"] };
+    let routineData = JSON.parse(localStorage.getItem('rout_pro_v1')) || {};
+
+    const bngDays = ["শনিবার", "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার"];
+    const todayBng = new Intl.DateTimeFormat('bn-BD', { weekday: 'long' }).format(new Date());
+    let myChart = null, tempChap = "";
+
+    function showTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active-btn'));
+        btn.classList.add('active-btn');
+        if(id === 'dashboard') updateDashboard();
+    }
+
+    function renderSyllabus() {
+        const sections = { academic: acadData, admission: admData };
+        for (let s in sections) {
+            const container = document.getElementById(s + 'Container'); container.innerHTML = '';
+            for (let book in sections[s]) {
+                let html = `<div class="glass-panel p-8 bg-white/95 group shadow-xl hover:shadow-2xl transition-all">
+                    <h3 class="text-2xl font-black mb-6 border-b-2 border-slate-100 pb-2 text-blue-600">${book}</h3>
+                    <ul class="space-y-4">`;
+                sections[s][book].forEach(chap => {
+                    html += `<li class="flex justify-between items-center"><span class="font-bold text-xl text-slate-700">${chap}</span>
+                    <button onclick="openModal('${chap}')" class="bg-blue-600 text-white px-5 py-2 rounded-xl text-xs font-black opacity-0 group-hover:opacity-100 transition shadow-lg shadow-blue-100">+ রুটিন</button></li>`;
+                });
+                container.innerHTML += html + `</ul></div>`;
+            }
+        }
+    }
+
+    function openModal(chap) { tempChap = chap; document.getElementById('modalTitle').innerText = chap; document.getElementById('taskModal').classList.remove('hidden'); }
+    function closeModal() { document.getElementById('taskModal').classList.add('hidden'); }
+    function toggleInputs() {
+        const v = document.getElementById('mType').value;
+        document.getElementById('sInput').classList.toggle('hidden', v === 'exam');
+        document.getElementById('eInput').classList.toggle('hidden', v === 'study');
+    }
+
+    function saveTask() {
+        const type = document.getElementById('mType').value, total = document.getElementById('mTotal').value;
+        const d = document.getElementById('eDate').value, t = document.getElementById('eTime').value;
+        if(!routineData[todayBng]) routineData[todayBng] = [];
+        routineData[todayBng].push({ id: Date.now(), chapter: tempChap, type, total, current: 0, done: false, date: d, time: t });
+        localStorage.setItem('rout_pro_v1', JSON.stringify(routineData));
+        closeModal(); renderRoutine(); updateDashboard();
+    }
+
+    function renderRoutine() {
+        const tbody = document.getElementById('routineTableBody'); tbody.innerHTML = '';
+        bngDays.forEach(day => {
+            let sH = '', eH = '';
+            (routineData[day] || []).forEach(item => {
+                const card = `
+                <div class="routine-card shadow-lg ${item.done ? 'opacity-40 grayscale border-slate-300' : ''} mb-4">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-2xl font-black text-slate-800">${item.chapter}</span>
+                        <div class="flex gap-3">
+                            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleDone('${day}', ${item.id}, this.checked)" class="w-7 h-7 accent-blue-600 cursor-pointer">
+                            <button onclick="delTask('${day}', ${item.id})" class="text-red-400 text-xl">×</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="info-box">মোট ক্লাস: ${item.total}</div>
+                        <div class="info-box border-blue-100 text-blue-600">চলছে: ${item.current} নম্বর</div>
+                    </div>
+                    ${(!item.done && item.type === 'study') ? `<button onclick="incClass('${day}', ${item.id})" class="mt-5 bg-green-500 text-white px-6 py-2 rounded-2xl text-xs font-black shadow-lg shadow-green-100 hover:scale-105 transition">+ পরের ক্লাস</button>` : ''}
+                    ${item.type === 'exam' ? `<div class="mt-4 text-red-500 font-black flex items-center"><i class="fas fa-bell mr-2"></i> ${item.date} | ${item.time}</div>` : ''}
+                </div>`;
+                if(item.type === 'study') sH += card; else eH += card;
+            });
+            tbody.innerHTML += `<tr><td class="p-10 text-slate-400 font-black">${day}</td><td class="p-4 align-top">${sH}</td><td class="p-4 align-top">${eH}</td></tr>`;
+        });
+    }
+
+    function incClass(day, id) { 
+        const item = routineData[day].find(i => i.id === id);
+        if(item.current < item.total) { item.current++; localStorage.setItem('rout_pro_v1', JSON.stringify(routineData)); renderRoutine(); }
+    }
+
+    function toggleDone(day, id, val) { 
+        routineData[day].find(i => i.id === id).done = val; 
+        localStorage.setItem('rout_pro_v1', JSON.stringify(routineData)); 
+        updateDashboard(); renderRoutine(); runComplexAnimation(); 
+    }
+
+    function delTask(day, id) { routineData[day] = routineData[day].filter(i => i.id !== id); localStorage.setItem('rout_pro_v1', JSON.stringify(routineData)); renderRoutine(); updateDashboard(); }
+
+    function updateDashboard() {
+        let total = 0, done = 0;
+        Object.keys(routineData).forEach(d => routineData[d].forEach(i => { total++; if(i.done) done++; }));
+        const p = total > 0 ? Math.round((done/total)*100) : 0;
+        document.getElementById('chartLabel').innerText = p + "%";
+        if(!myChart) {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            myChart = new Chart(ctx, { type: 'doughnut', data: { datasets: [{ data: [done, total-done || 1], backgroundColor: ['#2563eb', '#f1f5f9'], borderWidth: 0, cutout: '82%' }] } });
+        } else { myChart.data.datasets[0].data = [done, total-done || 1]; myChart.update(); }
+    }
+
+    function runComplexAnimation() {
+        const p = parseInt(document.getElementById('chartLabel').innerText);
+        const overlay = document.getElementById('animationOverlay');
+        overlay.style.display = 'block'; overlay.innerHTML = '';
+        if(p >= 70) {
+            for(let i=0; i<35; i++) {
+                const h = document.createElement('div'); h.className = 'heart'; h.style.left = Math.random() * 100 + 'vw';
+                h.style.setProperty('--x', (Math.random() * 400 - 200) + 'px'); h.style.animationDelay = Math.random() * 1 + 's';
+                overlay.appendChild(h);
+            }
+        } else {
+            document.body.classList.add('shake');
+            const handBox = document.createElement('div'); handBox.style.cssText = "height: 100%; display: flex; align-items: center; justify-content: center;";
+            const hand = document.createElement('div'); hand.className = 'slap-hand'; handBox.appendChild(hand); overlay.appendChild(handBox);
+            setTimeout(() => document.body.classList.remove('shake'), 400);
+        }
+        setTimeout(() => overlay.style.display = 'none', 2500);
+    }
+
+    function renderCalendar() {
+        const grid = document.getElementById('calendarGrid'); const now = new Date();
+        document.getElementById('monthTitle').innerText = now.toLocaleDateString('bn-BD', { month: 'long', year: 'numeric' });
+        document.getElementById('dateTag').innerText = now.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long' });
+        const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        grid.innerHTML = '';
+        for (let i = 1; i <= days; i++) grid.innerHTML += `<div class="py-4 rounded-3xl transition-all ${i === now.getDate() ? 'bg-blue-600 text-white shadow-xl scale-110' : 'bg-white/60 text-slate-400 hover:bg-white'}">${i}</div>`;
+    }
+
+    function addNew() {
+        const t = document.getElementById('inType').value, b = document.getElementById('inBook').value, c = document.getElementById('inChap').value;
+        if(!b || !c) return;
+        const target = (t === 'academic') ? acadData : admData;
+        if(!target[b]) target[b] = []; target[b].push(c);
+        localStorage.setItem(t === 'academic' ? 'acad_pro_v1' : 'adm_pro_v1', JSON.stringify(target));
+        renderSyllabus(); alert("সেভ হয়েছে!");
+    }
+
+    renderSyllabus(); renderRoutine(); renderCalendar(); updateDashboard();
+</script>
+</body>
+</html>
